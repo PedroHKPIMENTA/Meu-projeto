@@ -9,10 +9,10 @@ import {
   setupIonicReact,
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { ellipse, square, triangle } from 'ionicons/icons';
+import { checkboxOutline, ellipse, square, triangle } from 'ionicons/icons';
 import { Navigate, Route } from 'react-router-dom';
 
-import Tab1 from './pages/Tab1';
+import MinhasTarefas from './pages/MinhasTarefas';
 import Tab2 from './pages/Tab2';
 import Tab3 from './pages/Tab3';
 
@@ -53,15 +53,15 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonTabs>
         <IonRouterOutlet>
-          <Route path="/tab1" element={<Tab1 />} />
+          <Route path="/MinhasTarefas" element={<MinhasTarefas />} />
           <Route path="/tab2" element={<Tab2 />} />
           <Route path="/tab3" element={<Tab3 />} />
-          <Route path="/" element={<Navigate to="/tab1" replace />} />
+          <Route path="/" element={<Navigate to="/MinhasTarefas" replace />} />
         </IonRouterOutlet>
         <IonTabBar slot="bottom">
-          <IonTabButton tab="tab1" href="/tab1">
-            <IonIcon aria-hidden="true" icon={triangle} />
-            <IonLabel>Tab 1</IonLabel>
+          <IonTabButton tab="MinhasTarefas" href="/MinhasTarefas">
+            <IonIcon aria-hidden="true" icon={checkboxOutline} />
+            <IonLabel>Minhas Tarefas</IonLabel>
           </IonTabButton>
           <IonTabButton tab="tab2" href="/tab2">
             <IonIcon aria-hidden="true" icon={ellipse} />
