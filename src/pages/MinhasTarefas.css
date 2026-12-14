@@ -11,3 +11,40 @@
   margin: 12px 0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
+.tarefa-nome {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tarefa-prazo {
+  font-size: 13px;
+  color: #a9a9a9;
+}
+
+.tarefa-saldo {
+  display: block;
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.tarefa-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  margin-left: 12px;
+}
+.botao-adicionar {
+  width: 100%;
+  margin-top: 12px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.pontos-acumulados {
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #4d8dff;
+}
