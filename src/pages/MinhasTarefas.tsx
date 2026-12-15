@@ -8,7 +8,10 @@ const MinhasTarefas: React.FC = () => {
  
   const [pontos, setPontos] = useState(JSON.parse(localStorage.getItem('tarefas') || '[]').filter((item: Tarefa) => item.concluida).reduce((total: number, item: Tarefa) => total + item.pontos, 0));
   const [pontosAcumulados, setPontosAcumulados] = useState(Number(localStorage.getItem('pontosAcumulados')) || 0);
-  const [metaPontos, setMetaPontos] = useState(Number(localStorage.getItem('metaPontos')) || 100);
+  const [metaPontos, setMetaPontos] = useState(() => {
+  const metaSalva = Number(localStorage.getItem('metaPontos'));
+  return metaSalva > 0 ? metaSalva : 100;
+});
    const [novaTarefa, setNovaTarefa] = useState('');
    const [pontosNovaTarefa, setPontosNovaTarefa] = useState(100);
    const [prazoNovaTarefa, setPrazoNovaTarefa] = useState(new Date().toISOString().slice(0, 10));
@@ -29,7 +32,21 @@ const MinhasTarefas: React.FC = () => {
         </IonHeader>
           <IonInput label="Nova tarefa" placeholder="Digite uma tarefa" value={novaTarefa} onIonInput={(e) => setNovaTarefa(e.detail.value!)}></IonInput>
           <IonInput label="Pontos" type="number" placeholder="100" value={pontosNovaTarefa} onIonInput={(e) => setPontosNovaTarefa(Number(e.detail.value) || 0)}></IonInput>
-           <IonInput label="Meta de pontos" type="number" value={metaPontos} onIonInput={(e) => { const valor = Number(e.detail.value) || 0; setMetaPontos(valor); localStorage.setItem('metaPontos', String(valor)); }}></IonInput>
+           <IonInput
+  label="Meta de pontos"
+  type="number"
+  min="1"
+  max="1000"
+  value={metaPontos}
+  onIonInput={(e) => {
+    const numeroDigitado = Number(e.detail.value);
+
+    if (numeroDigitado >= 1 && numeroDigitado <= 1000) {
+      setMetaPontos(numeroDigitado);
+      localStorage.setItem('metaPontos', String(numeroDigitado));
+    }
+  }}
+></IonInput>
            <IonDatetimeButton datetime="prazo-picker"></IonDatetimeButton>
            <IonModal keepContentsMounted={true}>
            <IonDatetime id="prazo-picker" presentation="date" value={prazoNovaTarefa || new Date().toISOString()} onIonChange={(e) => setPrazoNovaTarefa(String(e.detail.value || ''))}></IonDatetime>
